@@ -26,7 +26,11 @@ class CourseAdmin(admin.ModelAdmin):
 
 class QuestionAdmin(admin.ModelAdmin):
     inlines = [ChoiceInline]
-    list_display = ["content"]
+    list_display = ("question_text",)
+
+    @admin.display(description="Question text")
+    def question_text(self, obj):
+        return obj.content
 
 
 class LessonAdmin(admin.ModelAdmin):
